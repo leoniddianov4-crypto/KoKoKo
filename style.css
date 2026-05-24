@@ -1,0 +1,331 @@
+@import url('https://googleapis.com');
+
+/* И затем примени его ко всему сайту */
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+
+
+
+
+/* Основные настройки */
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --gray: #888888;
+  --accent: #d34a32; /* Цвет логотипа с картинки */
+  --transition: all 0.3s ease;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif; /* Похожий современный шрифт */
+}
+
+.one-header {
+  width: 100%;
+  border-bottom: 1px solid #eee;
+  background: var(--white);
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-box {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Навигация слева */
+.nav-oneone a {
+  text-decoration: none;
+  color: var(--black);
+  margin-right: 25px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.nav-oneone a:hover {
+  color: var(--gray);
+}
+
+/* Логотип */
+.logo a {
+  font-size: 24px;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+}
+
+/* Правая часть */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Кнопки-иконки (Черные -> Серые) */
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  color: var(--black);
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.icon-btn:hover {
+  color: var(--gray);
+}
+
+.cart-count {
+  font-size: 10px;
+  position: absolute;
+  top: 0;
+  right: -2px;
+  background: var(--black);
+  color: white;
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Прямоугольные кнопки (Инверсия цветов) */
+.btn-rect {
+  text-decoration: none;
+  color: var(--black);
+  border: 1px solid var(--black);
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  background-color: var(--white);
+  transition: var(--transition);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-rect:hover {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+/* Бургер внутри кнопки Меню */
+.burger {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.burger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background-color: currentColor; /* Цвет берется от текста кнопки */
+}
+
+/* Адаптив (для мобильных) */
+@media (max-width: 1024px) {
+  .nav-left { display: none; }
+}
+
+
+
+
+
+
+.hero-page {
+  background-image: url('121212.webp'); 
+  background-size: cover;      /* Растянуть на весь экран */
+  background-position: center; /* Центрировать */
+  
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: flex-end; /* Текст внизу */
+  padding-bottom: 80px;  /* Отступ от нижнего края */
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.main-title {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(40px, 9vw, 120px); /* Размер подстраивается под экран */
+  line-height: 0.9;
+  font-weight: 700;
+  color: rgb(255, 255, 255); /* Черный цвет текста */
+  margin: 0;
+  letter-spacing: -2px;
+}
+
+
+
+
+.catalog-section {
+  background-color: #ffffff;
+  padding: 80px 0;
+  border-top: 1px solid #e0e0e0; /* Линия сверху, как на макете */
+}
+
+.catalog-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 равные колонки */
+  gap: 40px; /* Отступ между карточками */
+}
+
+.catalog-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Заголовок сверху, ссылка снизу */
+  height: 100%;
+}
+
+.category-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 32px;
+  font-weight: 500;
+  margin-bottom: 40px;
+    font-weight: bold; 
+}
+
+.product-img {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.product-img img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.4s ease; /* Эффект при наведении */
+}
+
+/* Легкий зум картинки при наведении */
+.catalog-item:hover .product-img img {
+  transform: scale(1.05);
+}
+
+.more-link {
+  font-size: 16px;
+  color: #000;
+  text-decoration: none;
+  border-bottom: 1px solid #000; /* Подчеркивание */
+  align-self: flex-start; /* Ссылка слева */
+  padding-bottom: 2px;
+  transition: opacity 0.3s;
+}
+
+.more-link:hover {
+  opacity: 0.6;
+}
+
+/* Адаптив для планшетов и телефонов */
+@media (max-width: 1024px) {
+  .catalog-container { grid-template-columns: 1fr 1fr; } /* 2 колонки */
+}
+
+@media (max-width: 600px) {
+  .catalog-container { grid-template-columns: 1fr; } /* 1 колонка */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@import url('https://googleapis.com');
+
+:root {
+  --item-w: 420px;   /* Ширина карточки */
+  --count: 5;        /* Количество уникальных товаров */
+  /* Длина ОДНОГО полного набора товаров */
+  --one-set-width: calc(var(--item-w) * var(--count));
+}
+
+body { margin: 0; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+.section-title {  
+  font-size: 48px;
+  margin-bottom: 30px;
+  font-weight: bold; 
+  padding: 40px;
+}
+
+.viewport {
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  /* Анимация: едем ровно на длину одного набора товаров и прыгаем назад */
+  animation: seamless 15s linear infinite;
+}
+
+@keyframes seamless {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-1 * var(--one-set-width))); }
+}
+
+.card {
+  width: var(--item-w);
+  border-right: 1px solid #e0e0e0;
+  flex-shrink: 0;
+  padding: 20px;
+  box-sizing: border-box;
+  height: 550px;
+  display: flex;
+  flex-direction: column;
+}
+
+.category-tag { font-size: 12px; color: #888; text-align: right; }
+.img-box { flex-grow: 1; display: flex; align-items: center; justify-content: center; }
+.card img { max-width: 90%; max-height: 250px; object-fit: contain; }
+.name { font-size: 18px; margin-top: 20px; }
+.price { font-size: 16px; color: #888; margin-top: 5px; }
+
+.track:hover { animation-play-state: paused; }
+
+
+
+
+
